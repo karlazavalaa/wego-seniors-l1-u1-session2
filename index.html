@@ -26,72 +26,201 @@ body { font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; background: #05
 .slide { display: none; width: 100%; height: 100%; flex-direction: column; overflow: hidden; position: absolute; top: 0; left: 0; }
 .slide.active { display: flex; }
 
-/* ===== TOP HEADER ===== */
-.top-header { padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; min-height: 50px; }
-.header-left { display: flex; align-items: center; gap: 10px; }
-.header-tag { font-size: 10px; font-weight: 700; color: #05046A; padding: 3px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-.header-title { font-size: 15px; font-weight: 800; color: white; }
-.slide-counter { background: rgba(241,196,5,0.15); border: 1px solid rgba(241,196,5,0.4); color: #F1C405; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+/* ===== SECTION HEADER ===== */
+.section-header { padding: 14px 24px 12px 28px; background: linear-gradient(135deg, #05046A 0%, #07068A 100%); border-bottom: 3px solid; border-left: 6px solid; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.section-tag { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #F1C405; opacity: 0.85; margin-bottom: 4px; }
+.section-title { font-size: clamp(18px, 2.4vw, 28px); font-weight: 900; line-height: 1.1; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.section-subtitle { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; font-weight: 500; }
+.section-content { flex: 1; overflow-y: auto; padding: 16px 20px; }
 
 /* ===== COVER ===== */
 #slide-0 { background: #05046A; }
 .cover-image-container { flex: 1; position: relative; overflow: hidden; min-height: 0; }
 .cover-image-container img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .cover-info-overlay { position: absolute; top: 24px; left: 24px; right: 24px; }
-.cover-label { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 700; color: #05046A; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
-.cover-title { font-family: 'Barlow', sans-serif; font-size: 64px; font-weight: 700; color: #05046A; line-height: 1.05; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(255,255,255,0.5); }
+.cover-label { font-size: 13px; font-weight: 700; color: #05046A; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+.cover-title { font-size: clamp(36px, 6vw, 64px); font-weight: 700; color: #05046A; line-height: 1.05; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(255,255,255,0.5); }
 .cover-title span { color: #39D4FA; }
-.cover-meta { font-family: 'Barlow', sans-serif; font-size: 16px; color: #05046A; font-weight: 700; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
-.cover-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: rgba(5,4,106,0.97); flex-shrink: 0; }
-.cover-btn { background: #7919EF; border: none; color: #fff !important; padding: 14px 14px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.2s; }
+.cover-meta { font-size: 16px; color: #05046A; font-weight: 700; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+.cover-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; background: rgba(5,4,106,0.97); flex-shrink: 0; }
+.cover-btn { border: none; color: #fff; padding: 14px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.2s; }
 .cover-btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
-.cover-btn-label { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.3; color: #fff !important; }
-.cover-btn:nth-child(1) { background: #EA580C; }
-.cover-btn:nth-child(2) { background: #F1C405; color: #05046A !important; }
-.cover-btn:nth-child(2) .cover-btn-label { color: #05046A !important; }
-.cover-btn:nth-child(3) { background: #7919EF; }
-.cover-btn:nth-child(4) { background: #2445F2; }
-.cover-btn:nth-child(5) { background: #059669; }
-.cover-btn:nth-child(6) { background: #E91E8C; }
+.cover-btn-label { display: block; font-size: 12px; font-weight: 600; line-height: 1.3; }
+.cover-btn-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 2px; }
 
 /* ===== WARM-UP: MYSTERY PERSON ===== */
 #slide-1 { background: linear-gradient(140deg, #05046A, #07068A); }
 .mystery-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; overflow: hidden; }
-.mystery-pair-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 100%; height: 100%; }
+.mystery-pair-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; height: 100%; }
 .mystery-person { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; }
 .mystery-silhouette-state { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; height: 100%; }
-.mystery-image-box { width: 280px; height: 280px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mystery-image-box { width: 220px; height: 220px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .mystery-image-box img { width: 100%; height: 100%; object-fit: contain; background: rgba(0,0,0,0.3); }
 .mystery-clues { width: 100%; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
-.mystery-clue { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: all 0.25s; }
-.mystery-clue:hover { border-color: #F1C405; background: rgba(241,196,5,0.06); }
+.mystery-clue { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 12px; transition: all 0.25s; }
 .mystery-clue-label { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
 .mystery-clue-text { font-size: 13px; font-weight: 600; color: white; }
-.mystery-btn-show { background: #F1C405; border: none; color: #05046A; padding: 10px 20px; border-radius: 100px; cursor: pointer; font-weight: 700; transition: all 0.2s; font-size: 12px; align-self: center; }
-.mystery-btn-show:hover { filter: brightness(0.9); }
+.mystery-btn-show { background: #F1C405; border: none; color: #05046A; padding: 10px 20px; border-radius: 100px; cursor: pointer; font-weight: 700; transition: all 0.2s; font-size: 12px; align-self: center; margin-top: 4px; }
 .mystery-options-state { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; }
-.mystery-options-container { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 400px; overflow-y: auto; }
-.mystery-opt { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 14px 14px; font-size: 14px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; }
+.mystery-options-container { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 380px; }
+.mystery-opt { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; text-align: center; }
 .mystery-opt:hover { background: rgba(57,212,250,0.15); border-color: #39D4FA; color: #39D4FA; }
 .mystery-opt.correct { background: rgba(74,222,128,0.2); border-color: #4ade80; color: #4ade80; }
 .mystery-opt.wrong { background: rgba(248,113,113,0.2); border-color: #f87171; color: #f87171; }
-.mystery-btn-reveal { background: #F1C405; border: none; color: #05046A; padding: 10px 20px; border-radius: 100px; cursor: pointer; font-weight: 700; transition: all 0.2s; font-size: 12px; align-self: center; }
-.mystery-btn-reveal:hover { filter: brightness(0.9); }
-.mystery-final-state { display: none; flex-direction: row; align-items: center; justify-content: center; gap: 0; width: 100%; height: 100%; }
-.mystery-final-person { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 50%; height: 100%; padding: 20px; }
-.mystery-final-image { width: 100%; max-width: 350px; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+.mystery-btn-reveal { background: #F1C405; border: none; color: #05046A; padding: 10px 20px; border-radius: 100px; cursor: pointer; font-weight: 700; font-size: 12px; align-self: center; }
+.mystery-final-state { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 100%; }
+.mystery-final-image { width: 100%; max-width: 260px; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; border: 3px solid #F1C405; }
 .mystery-final-image img { width: 100%; height: 100%; object-fit: cover; }
-.mystery-final-name { font-size: 24px; font-weight: 900; color: #F1C405; text-align: center; }
-.pair-nav { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 16px 0 0 0; }
-.pair-nav-btn { background: #F1C405; border: none; color: #05046A; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; font-weight: 900; transition: background 0.2s; }
+.mystery-final-name { font-size: 22px; font-weight: 900; color: #F1C405; text-align: center; }
+.pair-nav { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px 0 0 0; flex-shrink: 0; }
+.pair-nav-btn { background: #F1C405; border: none; color: #05046A; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; font-weight: 900; transition: background 0.2s; }
 .pair-nav-btn:hover { background: #d4a800; }
 .pair-nav-btn:disabled { background: rgba(255,255,255,0.2); color: white; cursor: not-allowed; }
 .pair-counter { font-size: 12px; font-weight: 700; color: #F1C405; min-width: 60px; text-align: center; }
 
-/* ===== PLACEHOLDER SLIDES ===== */
-.placeholder-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: 0.4; }
-.placeholder-icon { font-size: 64px; }
-.placeholder-text { font-size: 18px; font-weight: 700; color: white; }
+/* ===== ALPHABET WHEEL ===== */
+.alphabet-section { background: rgba(255,255,255,0.05); border: 2px solid rgba(241,196,5,0.3); border-radius: 16px; padding: 20px; margin-top: 12px; }
+.alphabet-title { font-size: 14px; font-weight: 800; color: #F1C405; margin-bottom: 12px; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+.alphabet-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 16px; }
+.alpha-letter { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: white; cursor: pointer; transition: all 0.2s; font-family: 'Space Mono', monospace; }
+.alpha-letter:hover { background: rgba(241,196,5,0.2); border-color: #F1C405; color: #F1C405; }
+.alpha-letter.active { background: #F1C405; border-color: #F1C405; color: #05046A; transform: scale(1.15); }
+.spin-btn { background: #F1C405; border: none; color: #05046A; padding: 10px 28px; border-radius: 100px; cursor: pointer; font-weight: 800; font-size: 14px; display: block; margin: 0 auto; transition: all 0.2s; }
+.spin-btn:hover { filter: brightness(0.9); transform: scale(1.05); }
+.spin-result { text-align: center; margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.7); min-height: 20px; }
+
+/* ===== SPELLING: SECRET AGENT ===== */
+#slide-2 { background: linear-gradient(140deg, #05046A, #07068A); }
+.agent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.agent-card { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 10px; cursor: pointer; transition: all 0.3s; text-align: center; position: relative; overflow: hidden; }
+.agent-card:hover { border-color: #F1C405; background: rgba(241,196,5,0.08); transform: translateY(-2px); }
+.agent-card.revealed { border-color: #4ade80; background: rgba(74,222,128,0.1); }
+.agent-card-word { font-size: 15px; font-weight: 800; color: #F1C405; margin-bottom: 6px; }
+.agent-card-spelling { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 2px; transition: all 0.3s; }
+.agent-card.revealed .agent-card-spelling { color: #4ade80; font-size: 11px; }
+.agent-card-hint { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+.agent-instructions { background: rgba(57,212,250,0.08); border: 2px solid rgba(57,212,250,0.25); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; }
+.agent-instructions p { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+.agent-instructions strong { color: #39D4FA; }
+
+/* ===== SLANGS: VIBE CHECK ===== */
+#slide-3 { background: linear-gradient(140deg, #05046A, #07068A); }
+.slangs-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%; }
+.slangs-column { display: flex; flex-direction: column; gap: 8px; }
+.slangs-col-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; padding: 8px 14px; border-radius: 8px; text-align: center; margin-bottom: 4px; }
+.slangs-col-title.ask { background: rgba(57,212,250,0.15); color: #39D4FA; border: 1px solid rgba(57,212,250,0.3); }
+.slangs-col-title.answer { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+.slang-item { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; cursor: pointer; transition: all 0.25s; font-size: 14px; font-weight: 600; color: white; }
+.slang-item:hover { transform: translateX(4px); }
+.slang-item.ask-item:hover { border-color: #39D4FA; background: rgba(57,212,250,0.1); color: #39D4FA; }
+.slang-item.answer-item:hover { border-color: #4ade80; background: rgba(74,222,128,0.1); color: #4ade80; }
+.slang-item.highlighted-ask { border-color: #39D4FA; background: rgba(57,212,250,0.15); color: #39D4FA; }
+.slang-item.highlighted-answer { border-color: #4ade80; background: rgba(74,222,128,0.15); color: #4ade80; }
+.vibe-game-section { margin-top: 14px; background: rgba(241,196,5,0.06); border: 2px solid rgba(241,196,5,0.25); border-radius: 14px; padding: 14px; flex-shrink: 0; }
+.vibe-game-title { font-size: 12px; font-weight: 800; color: #F1C405; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; text-align: center; }
+.vibe-emojis { display: flex; gap: 12px; justify-content: center; }
+.vibe-emoji-btn { background: rgba(255,255,255,0.06); border: 3px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 10px 20px; cursor: pointer; transition: all 0.25s; text-align: center; }
+.vibe-emoji-btn:hover { transform: scale(1.08); }
+.vibe-emoji-btn.active { border-color: #F1C405; background: rgba(241,196,5,0.15); }
+.vibe-emoji { font-size: 32px; display: block; }
+.vibe-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.vibe-answers { margin-top: 10px; min-height: 36px; text-align: center; }
+.vibe-answer-tag { display: inline-block; background: rgba(74,222,128,0.2); border: 1px solid #4ade80; color: #4ade80; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin: 3px; }
+
+/* ===== SPEAKING 1: WHO'S BEHIND THE SCREEN ===== */
+#slide-4 { background: linear-gradient(140deg, #05046A, #07068A); }
+.speaking1-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 100%; }
+.speaking1-template { background: rgba(255,255,255,0.05); border: 2px solid rgba(241,196,5,0.3); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.template-title { font-size: 13px; font-weight: 800; color: #F1C405; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+.template-sentence { font-size: 18px; font-weight: 700; color: white; line-height: 1.6; }
+.template-blank { display: inline-block; background: rgba(57,212,250,0.2); border-bottom: 3px solid #39D4FA; padding: 0 8px; color: #39D4FA; font-weight: 800; min-width: 80px; text-align: center; }
+.pronoun-btns { display: flex; gap: 10px; margin-top: 8px; }
+.pronoun-btn { flex: 1; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px; font-size: 16px; font-weight: 800; color: white; cursor: pointer; transition: all 0.2s; text-align: center; }
+.pronoun-btn:hover { background: rgba(241,196,5,0.15); border-color: #F1C405; color: #F1C405; }
+.pronoun-btn.selected-he { background: rgba(57,212,250,0.2); border-color: #39D4FA; color: #39D4FA; }
+.pronoun-btn.selected-she { background: rgba(232,121,249,0.2); border-color: #e879f9; color: #e879f9; }
+.pronoun-btn.selected-they { background: rgba(74,222,128,0.2); border-color: #4ade80; color: #4ade80; }
+.speaking1-examples { display: flex; flex-direction: column; gap: 10px; }
+.example-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; cursor: pointer; transition: all 0.25s; }
+.example-card:hover { border-color: #39D4FA; background: rgba(57,212,250,0.08); }
+.example-card.active { border-color: #F1C405; background: rgba(241,196,5,0.08); }
+.example-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.example-text { font-size: 14px; font-weight: 600; color: white; line-height: 1.5; }
+.example-text span { color: #F1C405; font-weight: 800; }
+.example-answer { font-size: 13px; color: #4ade80; margin-top: 6px; font-weight: 700; display: none; }
+.example-card.active .example-answer { display: block; }
+
+/* ===== SPEAKING 2: DREAM CONNECTIONS ===== */
+#slide-5 { background: linear-gradient(140deg, #05046A, #07068A); }
+.dialogue-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; height: 100%; }
+.dialogue-template { background: rgba(255,255,255,0.05); border: 2px solid rgba(241,196,5,0.25); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 0; overflow-y: auto; }
+.dialogue-line { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: all 0.25s; margin-bottom: 4px; }
+.dialogue-line:hover { background: rgba(255,255,255,0.05); }
+.dialogue-line.active { background: rgba(241,196,5,0.1); border-left: 3px solid #F1C405; }
+.dialogue-speaker { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; min-width: 70px; padding-top: 2px; }
+.dialogue-speaker.a { color: #39D4FA; }
+.dialogue-speaker.b { color: #e879f9; }
+.dialogue-speaker.both { color: #4ade80; }
+.dialogue-text { font-size: 14px; font-weight: 600; color: white; line-height: 1.5; flex: 1; }
+.dialogue-text .fill { color: #F1C405; font-style: italic; }
+.dialogue-text .slang { background: rgba(241,196,5,0.15); border-radius: 4px; padding: 0 4px; color: #F1C405; }
+.slang-bank { background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.slang-bank-title { font-size: 11px; font-weight: 800; color: #F1C405; text-transform: uppercase; letter-spacing: 2px; }
+.slang-bank-group { display: flex; flex-direction: column; gap: 5px; }
+.slang-bank-label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+.slang-tag { display: inline-block; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.8); margin: 2px; cursor: pointer; transition: all 0.2s; }
+.slang-tag:hover { background: rgba(241,196,5,0.15); border-color: #F1C405; color: #F1C405; }
+
+/* ===== EXIT TICKET: SPELLING PASS ===== */
+#slide-6 { background: linear-gradient(140deg, #05046A, #07068A); }
+.exit-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%; }
+.exit-challenge { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.exit-challenge-num { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #F1C405; margin-bottom: 4px; }
+.exit-challenge-title { font-size: 18px; font-weight: 900; color: white; margin-bottom: 8px; }
+.exit-challenge-desc { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.spanish-cards { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; }
+.spanish-card { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: space-between; }
+.spanish-card:hover { border-color: #F1C405; background: rgba(241,196,5,0.08); }
+.spanish-card.revealed { border-color: #4ade80; background: rgba(74,222,128,0.08); }
+.spanish-word { font-size: 16px; font-weight: 800; color: white; }
+.english-reveal { display: none; flex-direction: column; align-items: flex-end; }
+.spanish-card.revealed .english-reveal { display: flex; }
+.english-word { font-size: 15px; font-weight: 800; color: #4ade80; }
+.english-spelling { font-family: 'Space Mono', monospace; font-size: 10px; color: rgba(74,222,128,0.7); letter-spacing: 2px; }
+.click-hint { font-size: 10px; color: rgba(255,255,255,0.3); text-align: right; }
+.slang-match { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; }
+.slang-match-item { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; cursor: pointer; transition: all 0.3s; }
+.slang-match-item:hover { border-color: #39D4FA; background: rgba(57,212,250,0.08); }
+.slang-match-item.matched { border-color: #4ade80; background: rgba(74,222,128,0.08); }
+.slang-ask { font-size: 14px; font-weight: 700; color: #39D4FA; margin-bottom: 4px; }
+.slang-response { font-size: 13px; color: rgba(255,255,255,0.5); display: none; }
+.slang-match-item.matched .slang-response { display: block; color: #4ade80; font-weight: 700; }
+
+/* ===== DREAM IDENTITY OPTIONS ===== */
+.dream-option { background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); cursor: pointer; transition: all 0.2s; text-align: center; }
+.dream-option:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); }
+.dream-option.selected-name { background: rgba(57,212,250,0.2); border-color: #39D4FA; color: #39D4FA; font-weight: 800; }
+.dream-option.selected-age { background: rgba(168,85,247,0.2); border-color: #a855f7; color: #a855f7; font-weight: 800; }
+.dream-option.selected-city { background: rgba(74,222,128,0.2); border-color: #4ade80; color: #4ade80; font-weight: 800; }
+.dream-option.selected-job { background: rgba(241,196,5,0.2); border-color: #F1C405; color: #F1C405; font-weight: 800; }
+
+/* ===== ALPHABET PRONUNCIATION ===== */
+.alpha-pron-card { background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 8px 6px; cursor: pointer; transition: all 0.2s; text-align: center; min-width: 52px; }
+.alpha-pron-card:hover { border-color: #39D4FA; background: rgba(57,212,250,0.12); }
+.alpha-pron-card.active { border-color: #F1C405; background: rgba(241,196,5,0.15); transform: scale(1.1); }
+.alpha-pron-letter { font-size: 20px; font-weight: 900; color: white; font-family: 'Space Mono', monospace; line-height: 1; }
+.alpha-pron-sound { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 3px; font-family: 'Barlow', sans-serif; }
+.alpha-pron-card.active .alpha-pron-letter { color: #F1C405; }
+.alpha-pron-card.active .alpha-pron-sound { color: rgba(241,196,5,0.8); }
+
+/* ===== HOMEWORK ===== */
+#slide-7 { background: linear-gradient(140deg, #05046A, #07068A); }
+.hw-content { display: flex; flex-direction: column; gap: 16px; max-width: 700px; margin: 0 auto; }
+.hw-card { background: rgba(255,255,255,0.06); border: 2px solid rgba(241,196,5,0.25); border-radius: 16px; padding: 20px 24px; display: flex; align-items: flex-start; gap: 16px; }
+.hw-num { font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700; color: #F1C405; min-width: 40px; }
+.hw-text { font-size: 16px; font-weight: 600; color: white; line-height: 1.5; }
+.hw-text span { color: #F1C405; }
+.hw-book { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
 
 </style>
 </head>
@@ -106,294 +235,553 @@ body { font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; background: #05
 
 <div class="slides-wrapper">
 
-  <!-- SLIDE 0: COVER -->
-  <div class="slide active" id="slide-0">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #F1C405;">L1 · U1</span>
-        <span class="header-title">Occupations & Verb To Be</span>
-      </div>
-      <span class="slide-counter">1 / 7</span>
-    </div>
-    <div class="cover-image-container">
-      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/go_seniors_l1_u1_s3_cover_bg-hE2fQ6HmmebmHbatSwaBBP.webp" alt="Cover">
-      <div class="cover-info-overlay">
-        <div class="cover-label">Session 2</div>
-        <div class="cover-title">Occupations & <span>Verb To Be</span></div>
-        <div class="cover-meta">Learn occupations and introduce yourself · 45 min</div>
-      </div>
-    </div>
-    <div class="cover-buttons">
-      <button class="cover-btn" onclick="showSlide(1)">
-        <span class="cover-btn-label">Warm-up:<br>Mystery Person</span>
-      </button>
-      <button class="cover-btn" onclick="showSlide(2)">
-        <span class="cover-btn-label">Vocabulary:<br>Occupations</span>
-      </button>
-      <button class="cover-btn" onclick="showSlide(3)">
-        <span class="cover-btn-label">Vocab Practice</span>
-      </button>
-      <button class="cover-btn" onclick="showSlide(4)">
-        <span class="cover-btn-label">Grammar:<br>Verb To Be</span>
-      </button>
-      <button class="cover-btn" onclick="showSlide(5)">
-        <span class="cover-btn-label">Grammar Practice</span>
-      </button>
-      <button class="cover-btn" onclick="showSlide(6)">
-        <span class="cover-btn-label">Exit Ticket</span>
-      </button>
+<!-- ==================== SLIDE 0: COVER ==================== -->
+<div class="slide active" id="slide-0">
+  <div class="cover-image-container">
+    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/go_seniors_l1_u1_s3_cover_bg-hE2fQ6HmmebmHbatSwaBBP.webp" alt="Cover">
+    <div class="cover-info-overlay">
+      <div class="cover-label">GO Seniors · L1 · U1 · Session 2</div>
+      <div class="cover-title">Names &amp; <span>Occupations</span></div>
+      <div class="cover-meta">Speaking Session · Tuesday · 60 min</div>
     </div>
   </div>
+  <div class="cover-buttons">
+    <button class="cover-btn" style="background:#EA580C" onclick="showSlide(1)">
+      <span class="cover-btn-title">Warm-up</span>
+      <span class="cover-btn-label">Mystery Person + Alphabet</span>
+    </button>
+    <button class="cover-btn" style="background:#2445F2" onclick="showSlide(2)">
+      <span class="cover-btn-title">Spelling</span>
+      <span class="cover-btn-label">The Secret Agent Code</span>
+    </button>
+    <button class="cover-btn" style="background:#7919EF" onclick="showSlide(3)">
+      <span class="cover-btn-title">Slangs</span>
+      <span class="cover-btn-label">The Vibe Check</span>
+    </button>
+    <button class="cover-btn" style="background:#0891B2" onclick="showSlide(4)">
+      <span class="cover-btn-title">Speaking 1</span>
+      <span class="cover-btn-label">Who's Behind the Screen?</span>
+    </button>
+    <button class="cover-btn" style="background:#059669" onclick="showSlide(5)">
+      <span class="cover-btn-title">Speaking 2</span>
+      <span class="cover-btn-label">Dream Connections</span>
+    </button>
+    <button class="cover-btn" style="background:#E91E8C" onclick="showSlide(6)">
+      <span class="cover-btn-title">Exit Ticket</span>
+      <span class="cover-btn-label">The Spelling Pass</span>
+    </button>
+  </div>
+</div>
 
-  <!-- SLIDE 1: WARM-UP - MYSTERY PERSON -->
-  <div class="slide" id="slide-1">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #EA580C;">Warm-up · 5 min</span>
-        <span class="header-title">Mystery Person</span>
+<!-- ==================== SLIDE 1: WARM-UP ==================== -->
+<div class="slide" id="slide-1">
+  <div class="section-header" style="border-color:#EA580C">
+    <div class="section-tag">Warm-up · 10 min · Book p. 5, 7</div>
+    <div class="section-title">Mystery Person <span style="color:#EA580C">+ Alphabet</span></div>
+    <div class="section-subtitle">Part 1: Guess the celebrity · Part 2: Spin the alphabet wheel!</div>
+  </div>
+  <div id="warmupPart" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+    <!-- PART 1: MYSTERY PERSON -->
+    <div id="part1" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+      <div class="mystery-content">
+        <div class="mystery-pair-container" id="pairContainer"></div>
+        <div class="pair-nav">
+          <button class="pair-nav-btn" id="prevPairBtn">&#9664;</button>
+          <div class="pair-counter"><span id="pairCounter">1</span> / 4</div>
+          <button class="pair-nav-btn" id="nextPairBtn">&#9654;</button>
+          <button onclick="switchPart(2)" style="background:#F1C405;border:none;color:#05046A;padding:8px 18px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer;margin-left:12px;">Part 2: Alphabet &#9654;</button>
+        </div>
       </div>
-      <span class="slide-counter">Who is it? Guess the celebrity!</span>
     </div>
-    <div class="mystery-content">
-      <div class="mystery-pair-container" id="pairContainer"></div>
-      <div class="pair-nav">
-        <button class="pair-nav-btn" id="prevPairBtn">&#9664;</button>
-        <div class="pair-counter"><span id="pairCounter">1</span> / 4</div>
-        <button class="pair-nav-btn" id="nextPairBtn">&#9654;</button>
+    <!-- PART 2: ALPHABET WHEEL -->
+    <div id="part2" style="display:none;flex:1;padding:16px 20px;overflow-y:auto;">
+      <div class="alphabet-section">
+        <div class="alphabet-title">&#9654; The English Alphabet — Spin &amp; Speak!</div>
+        <div class="alphabet-grid" id="alphaGrid"></div>
+        <button class="spin-btn" onclick="spinAlphabet()">&#127922; Spin the Wheel!</button>
+        <div class="spin-result" id="spinResult"></div>
+      </div>
+      <div style="text-align:center;margin-top:16px;">
+        <button onclick="switchPart(1)" style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);color:white;padding:8px 18px;border-radius:20px;font-weight:700;font-size:12px;cursor:pointer;">&#9664; Back to Mystery Person</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- SLIDE 2: VOCABULARY (placeholder) -->
-  <div class="slide" id="slide-2">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #F1C405;">Vocabulary · 10 min</span>
-        <span class="header-title">Occupations</span>
-      </div>
-      <span class="slide-counter">Coming soon</span>
-    </div>
-    <div class="placeholder-content">
-      <div class="placeholder-icon">🏗️</div>
-      <div class="placeholder-text">Vocabulary activity — coming soon</div>
-    </div>
+<!-- ==================== SLIDE 2: SPELLING ==================== -->
+<div class="slide" id="slide-2">
+  <div class="section-header" style="border-color:#2445F2">
+    <div class="section-tag">Spelling · 10 min · Book p. 7</div>
+    <div class="section-title">The English <span style="color:#39D4FA">Alphabet</span></div>
+    <div class="section-subtitle">Part 1: Learn the alphabet · Part 2: The Secret Agent Code game!</div>
   </div>
+  <div class="section-content" style="display:flex;flex-direction:column;gap:14px;">
 
-  <!-- SLIDE 3: VOCAB PRACTICE (placeholder) -->
-  <div class="slide" id="slide-3">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #7919EF;">Vocab Practice · 10 min</span>
-        <span class="header-title">Practice</span>
-      </div>
-      <span class="slide-counter">Coming soon</span>
+    <!-- PART 1: ALPHABET -->
+    <div style="background:rgba(255,255,255,0.05);border:2px solid rgba(57,212,250,0.25);border-radius:14px;padding:16px;">
+      <div style="font-size:12px;font-weight:800;color:#39D4FA;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">&#127279; Part 1 — The Alphabet · Click each letter!</div>
+      <div id="alphabetPronGrid" style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;"></div>
     </div>
-    <div class="placeholder-content">
-      <div class="placeholder-icon">🏗️</div>
-      <div class="placeholder-text">Vocab practice — coming soon</div>
-    </div>
-  </div>
 
-  <!-- SLIDE 4: GRAMMAR (placeholder) -->
-  <div class="slide" id="slide-4">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #2445F2;">Grammar · 10 min</span>
-        <span class="header-title">Verb To Be</span>
+    <!-- PART 2: SECRET AGENT -->
+    <div style="background:rgba(255,255,255,0.05);border:2px solid rgba(241,196,5,0.25);border-radius:14px;padding:16px;">
+      <div style="font-size:12px;font-weight:800;color:#F1C405;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">&#128373; Part 2 — The Secret Agent Code</div>
+      <div style="background:rgba(57,212,250,0.07);border:1px solid rgba(57,212,250,0.2);border-radius:10px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.7;">
+          <strong style="color:#39D4FA;">How to play:</strong><br>
+          1. Teacher sends ONE occupation to a student via <strong style="color:#F1C405;">private chat</strong>.<br>
+          2. That student = <strong style="color:#F1C405;">Secret Agent</strong> — spells the word out loud, letter by letter.<br>
+          3. The <strong style="color:#4ade80;">class races</strong> to type the complete word in the public chat.<br>
+          4. First one to type it correctly <strong style="color:#4ade80;">earns a point!</strong><br>
+          5. Teacher clicks <strong style="color:#F1C405;">Reveal Word</strong> to confirm on screen.
+        </div>
       </div>
-      <span class="slide-counter">Coming soon</span>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;">
+        <div id="agentRevealBox" style="background:rgba(255,255,255,0.06);border:3px dashed rgba(241,196,5,0.4);border-radius:14px;padding:20px 40px;text-align:center;min-width:200px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Secret Word</div>
+          <div id="agentRevealWord" style="font-size:32px;font-weight:900;color:#F1C405;letter-spacing:4px;">???</div>
+          <div id="agentRevealSpelling" style="font-family:'Space Mono',monospace;font-size:12px;color:rgba(241,196,5,0.6);margin-top:6px;letter-spacing:3px;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onclick="revealAgentWord()" style="background:#F1C405;border:none;color:#05046A;padding:12px 24px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">&#128065; Reveal Word</button>
+          <button onclick="nextAgentWord()" style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);color:white;padding:10px 24px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">&#9654; Next Word</button>
+          <button onclick="resetAgentWord()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);padding:8px 24px;border-radius:10px;font-weight:600;font-size:12px;cursor:pointer;">&#8635; Reset</button>
+        </div>
+      </div>
     </div>
-    <div class="placeholder-content">
-      <div class="placeholder-icon">🏗️</div>
-      <div class="placeholder-text">Grammar — coming soon</div>
-    </div>
-  </div>
 
-  <!-- SLIDE 5: GRAMMAR PRACTICE (placeholder) -->
-  <div class="slide" id="slide-5">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #059669;">Grammar Practice · 15 min</span>
-        <span class="header-title">Practice</span>
-      </div>
-      <span class="slide-counter">Coming soon</span>
-    </div>
-    <div class="placeholder-content">
-      <div class="placeholder-icon">🏗️</div>
-      <div class="placeholder-text">Grammar practice — coming soon</div>
-    </div>
   </div>
+</div>
 
-  <!-- SLIDE 6: EXIT TICKET (placeholder) -->
-  <div class="slide" id="slide-6">
-    <div class="top-header">
-      <div class="header-left">
-        <span class="header-tag" style="background: #E91E8C;">Exit Ticket · 5 min</span>
-        <span class="header-title">Exit Ticket</span>
+<!-- ==================== SLIDE 3: SLANGS ==================== -->
+<div class="slide" id="slide-3">
+  <div class="section-header" style="border-color:#7919EF">
+    <div class="section-tag">Slangs · 10 min · Book p. 5</div>
+    <div class="section-title">The Vibe <span style="color:#a855f7">Check</span></div>
+    <div class="section-subtitle">Forget "How are you?" — today we speak like natives! · Click to highlight</div>
+  </div>
+  <div class="section-content" style="display:flex;flex-direction:column;gap:12px;">
+
+    <!-- NOTE BANNER -->
+    <div style="background:rgba(168,85,247,0.12);border:2px solid rgba(168,85,247,0.35);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:22px;">&#128683;</span>
+      <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.9);">
+        Forget <span style="text-decoration:line-through;color:rgba(255,100,100,0.8);">&ldquo;How are you?&rdquo;</span> and <span style="text-decoration:line-through;color:rgba(255,100,100,0.8);">&ldquo;I&rsquo;m fine, thank you.&rdquo;</span> &mdash; <span style="color:#F1C405;">today we speak like natives!</span>
       </div>
-      <span class="slide-counter">Coming soon</span>
     </div>
-    <div class="placeholder-content">
-      <div class="placeholder-icon">🏗️</div>
-      <div class="placeholder-text">Exit ticket — coming soon</div>
+
+    <!-- SLANGS GRID -->
+    <div class="slangs-layout">
+      <div class="slangs-column">
+        <div class="slangs-col-title ask">&#128172; ASK — 5 expressions</div>
+        <div class="slang-item ask-item" onclick="highlightSlang(this,'ask')">How are you doing?</div>
+        <div class="slang-item ask-item" onclick="highlightSlang(this,'ask')">How&rsquo;s it going?</div>
+        <div class="slang-item ask-item" onclick="highlightSlang(this,'ask')">You good?</div>
+        <div class="slang-item ask-item" onclick="highlightSlang(this,'ask')">What&rsquo;s good?</div>
+        <div class="slang-item ask-item" onclick="highlightSlang(this,'ask')">What&rsquo;s new?</div>
+      </div>
+      <div class="slangs-column">
+        <div class="slangs-col-title answer">&#128077; ANSWER — 5 expressions</div>
+        <div class="slang-item answer-item" onclick="highlightSlang(this,'answer')">Doing well!</div>
+        <div class="slang-item answer-item" onclick="highlightSlang(this,'answer')">I&rsquo;m alright!</div>
+        <div class="slang-item answer-item" onclick="highlightSlang(this,'answer')">Can&rsquo;t complain!</div>
+        <div class="slang-item answer-item" onclick="highlightSlang(this,'answer')">Not bad!</div>
+        <div class="slang-item answer-item" onclick="highlightSlang(this,'answer')">Same old, same old.</div>
+      </div>
+    </div>
+
+    <!-- VIBE GAME -->
+    <div class="vibe-game-section">
+      <div class="vibe-game-title">&#127918; Vibe Check Game &mdash; Teacher points to an emoji, student responds!</div>
+      <div class="vibe-emojis">
+        <div class="vibe-emoji-btn" onclick="showVibeAnswers(this,'great')">
+          <span class="vibe-emoji">&#128513;</span>
+          <div class="vibe-label">GREAT!</div>
+        </div>
+        <div class="vibe-emoji-btn" onclick="showVibeAnswers(this,'okay')">
+          <span class="vibe-emoji">&#128528;</span>
+          <div class="vibe-label">OK</div>
+        </div>
+        <div class="vibe-emoji-btn" onclick="showVibeAnswers(this,'soso')">
+          <span class="vibe-emoji">&#128533;</span>
+          <div class="vibe-label">ZO-SO</div>
+        </div>
+      </div>
+      <div class="vibe-answers" id="vibeAnswers"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SLIDE 4: SPEAKING 1 ==================== -->
+<div class="slide" id="slide-4">
+  <div class="section-header" style="border-color:#0891B2">
+    <div class="section-tag">Speaking 1 · 10 min · Book p. 5, 7</div>
+    <div class="section-title">Who&rsquo;s Behind <span style="color:#39D4FA">the Screen?</span></div>
+    <div class="section-subtitle">Build your Dream Identity &rarr; Send it to the teacher &rarr; Class guesses who you are!</div>
+  </div>
+  <div class="section-content">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
+
+      <!-- NAME -->
+      <div style="background:rgba(57,212,250,0.07);border:2px solid rgba(57,212,250,0.3);border-radius:14px;padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:#39D4FA;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">&#128100; Dream Name</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="dream-option" onclick="selectDream(this,'name')">Alex</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Sofia</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Max</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Luna</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Zara</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Kai</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Nova</div>
+          <div class="dream-option" onclick="selectDream(this,'name')">Luca</div>
+        </div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:8px;font-style:italic;">...or any name you want!</div>
+      </div>
+
+      <!-- AGE -->
+      <div style="background:rgba(168,85,247,0.07);border:2px solid rgba(168,85,247,0.3);border-radius:14px;padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:#a855f7;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">&#127874; Dream Age</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="dream-option" onclick="selectDream(this,'age')">22 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">28 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">35 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">40 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">25 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">30 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">45 years old</div>
+          <div class="dream-option" onclick="selectDream(this,'age')">50 years old</div>
+        </div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:8px;font-style:italic;">...or any age you want!</div>
+      </div>
+
+      <!-- CITY -->
+      <div style="background:rgba(74,222,128,0.07);border:2px solid rgba(74,222,128,0.3);border-radius:14px;padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:#4ade80;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">&#127758; Dream City</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="dream-option" onclick="selectDream(this,'city')">Tokyo</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">Paris</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">New York</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">Dubai</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">London</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">Sydney</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">Rome</div>
+          <div class="dream-option" onclick="selectDream(this,'city')">Miami</div>
+        </div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:8px;font-style:italic;">...or any city you want!</div>
+      </div>
+
+      <!-- OCCUPATION -->
+      <div style="background:rgba(241,196,5,0.07);border:2px solid rgba(241,196,5,0.3);border-radius:14px;padding:14px;">
+        <div style="font-size:11px;font-weight:800;color:#F1C405;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">&#128188; Dream Job</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="dream-option" onclick="selectDream(this,'job')">Doctor</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Pilot</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Chef</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Architect</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Lawyer</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Photographer</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Engineer</div>
+          <div class="dream-option" onclick="selectDream(this,'job')">Journalist</div>
+        </div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:8px;font-style:italic;">...or any job you want!</div>
+      </div>
+
+    </div>
+
+    <!-- TEACHER REVEAL SECTION -->
+    <div style="background:rgba(255,255,255,0.05);border:2px solid rgba(241,196,5,0.3);border-radius:14px;padding:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;">
+        <div style="font-size:11px;font-weight:800;color:#F1C405;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">&#128161; Teacher reads aloud:</div>
+        <div style="font-size:16px;font-weight:700;color:white;line-height:1.8;">
+          &ldquo;This person is <span style="color:#39D4FA;border-bottom:2px solid #39D4FA;padding:0 4px;">___</span>,
+          <span style="color:#a855f7;border-bottom:2px solid #a855f7;padding:0 4px;">___</span> years old,
+          lives in <span style="color:#4ade80;border-bottom:2px solid #4ade80;padding:0 4px;">___</span>,
+          and is a/an <span style="color:#F1C405;border-bottom:2px solid #F1C405;padding:0 4px;">___</span>.&rdquo;
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Class responds:</div>
+        <div class="pronoun-btn" onclick="selectPronoun(this,'he')" style="padding:10px 20px;border-radius:10px;font-size:15px;">&#128104; HE is ___!</div>
+        <div class="pronoun-btn" onclick="selectPronoun(this,'she')" style="padding:10px 20px;border-radius:10px;font-size:15px;">&#128105; SHE is ___!</div>
+        <div class="pronoun-btn" onclick="selectPronoun(this,'they')" style="padding:10px 20px;border-radius:10px;font-size:15px;">&#129489; THEY are ___!</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5: SPEAKING 2 ==================== -->
+<div class="slide" id="slide-5">
+  <div class="section-header" style="border-color:#059669">
+    <div class="section-tag">Speaking 2 · 15 min · Book p. 5, 7</div>
+    <div class="section-title">Dream <span style="color:#4ade80">Connections</span></div>
+    <div class="section-subtitle">Full dialogue using Dream Identities · Click each line to highlight it</div>
+  </div>
+  <div class="section-content">
+    <div class="dialogue-layout">
+      <div class="dialogue-template">
+        <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Full Dialogue &mdash; Click each line to highlight</div>
+
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker a">A</div>
+          <div class="dialogue-text"><span class="slang">How&rsquo;s it going?</span></div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker b">B</div>
+          <div class="dialogue-text"><span class="slang">Doing well!</span> &mdash; <span class="slang">What&rsquo;s new?</span></div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker a">A</div>
+          <div class="dialogue-text"><span class="slang">Same old, same old.</span></div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker a">A</div>
+          <div class="dialogue-text">By the way &mdash; I&rsquo;m <span class="fill">Nova</span>. What&rsquo;s your name?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker b">B</div>
+          <div class="dialogue-text">I&rsquo;m <span class="fill">Kai</span>. Nice to meet you! How old are you?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker a">A</div>
+          <div class="dialogue-text">I&rsquo;m <span class="fill">28</span> years old. And you?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker b">B</div>
+          <div class="dialogue-text">I&rsquo;m <span class="fill">35</span>. Where are you from?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker a">A</div>
+          <div class="dialogue-text">I live in <span class="fill">Tokyo</span>. And you?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker b">B</div>
+          <div class="dialogue-text">I live in <span class="fill">Paris</span>. What do you do?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker a">A</div>
+          <div class="dialogue-text">I&rsquo;m a <span class="fill">pilot</span>. And you?</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker b">B</div>
+          <div class="dialogue-text">I&rsquo;m an <span class="fill">architect</span>. Amazing!</div>
+        </div>
+        <div class="dialogue-line" onclick="activateLine(this)">
+          <div class="dialogue-speaker both">Both</div>
+          <div class="dialogue-text"><span class="slang">See you later!</span> / <span class="slang">Take care!</span></div>
+        </div>
+
+        <div style="background:rgba(57,212,250,0.07);border:1px solid rgba(57,212,250,0.2);border-radius:10px;padding:10px;margin-top:10px;">
+          <div style="font-size:11px;color:#39D4FA;font-weight:700;margin-bottom:4px;">&#128161; Remember</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">Use the Dream Identity you chose in the previous activity! Give each pair 15 seconds to review before starting. Class &mdash; thumbs up every time you hear a slang!</div>
+        </div>
+      </div>
+      <div class="slang-bank">
+        <div class="slang-bank-title">&#128172; Slang Bank</div>
+        <div class="slang-bank-group">
+          <div class="slang-bank-label">Greetings — Ask</div>
+          <div>
+            <span class="slang-tag">How are you doing?</span>
+            <span class="slang-tag">How's it going?</span>
+            <span class="slang-tag">You good?</span>
+            <span class="slang-tag">What's good?</span>
+            <span class="slang-tag">What's new?</span>
+          </div>
+        </div>
+        <div class="slang-bank-group">
+          <div class="slang-bank-label">Responses — Answer</div>
+          <div>
+            <span class="slang-tag">Doing well!</span>
+            <span class="slang-tag">I'm alright!</span>
+            <span class="slang-tag">Can't complain!</span>
+            <span class="slang-tag">Not bad!</span>
+            <span class="slang-tag">Same old, same old.</span>
+          </div>
+        </div>
+        <div class="slang-bank-group">
+          <div class="slang-bank-label">Farewells</div>
+          <div>
+            <span class="slang-tag">See you later!</span>
+            <span class="slang-tag">Take care!</span>
+            <span class="slang-tag">Catch you later!</span>
+            <span class="slang-tag">Bye for now!</span>
+          </div>
+        </div>
+        <div style="background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);border-radius:10px;padding:10px;margin-top:4px;">
+          <div style="font-size:11px;color:#4ade80;font-weight:700;margin-bottom:4px;">&#9989; INTRO STRUCTURE</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.6;">I'm ___.<br>I'm ___ years old.<br>I live in ___.<br>I'm a/an ___.</div>
+        </div>
+      </div>
     </div>
   </div>
+</div>
+
+<!-- ==================== SLIDE 6: EXIT TICKET ==================== -->
+<div class="slide" id="slide-6">
+  <div class="section-header" style="border-color:#E91E8C">
+    <div class="section-tag">Exit Ticket · 5 min · Book p. 5, 7</div>
+    <div class="section-title">The Spelling <span style="color:#E91E8C">Pass</span></div>
+    <div class="section-subtitle">Two challenges — no one exits without completing both!</div>
+  </div>
+  <div class="section-content">
+    <div class="exit-layout">
+      <!-- Challenge 1: Slang Response -->
+      <div class="exit-challenge">
+        <div class="exit-challenge-num">Challenge 01</div>
+        <div class="exit-challenge-title">&#128172; Slang Response</div>
+        <div class="exit-challenge-desc">Teacher greets with a slang → student must respond with a <strong style="color:#F1C405">DIFFERENT</strong> slang expression. Click to reveal matching responses.</div>
+        <div class="slang-match" id="slangMatch"></div>
+      </div>
+      <!-- Challenge 2: Spell the Occupation -->
+      <div class="exit-challenge">
+        <div class="exit-challenge-num">Challenge 02</div>
+        <div class="exit-challenge-title">&#128373; Spell the Occupation</div>
+        <div class="exit-challenge-desc">Teacher says occupation in <strong style="color:#F1C405">Spanish</strong> → student says it in English AND spells it out loud. Click to reveal!</div>
+        <div class="spanish-cards" id="spanishCards"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 7: HOMEWORK ==================== -->
+<div class="slide" id="slide-7">
+  <div class="section-header" style="border-color:#F1C405">
+    <div class="section-tag">Daily Homework · Book p. 5, 7</div>
+    <div class="section-title">Your <span style="color:#F1C405">Homework</span></div>
+    <div class="section-subtitle">Practice for next session — See you next Tuesday!</div>
+  </div>
+  <div class="section-content" style="display:flex;align-items:center;justify-content:center;">
+    <div class="hw-content">
+      <div class="hw-card">
+        <div class="hw-num">01</div>
+        <div>
+          <div class="hw-text">Review <span>greetings, farewells, and occupations</span> in your book.</div>
+          <div class="hw-book">Book pp. 5 and 7</div>
+        </div>
+      </div>
+      <div class="hw-card">
+        <div class="hw-num">02</div>
+        <div>
+          <div class="hw-text">Practice <span>spelling 5 occupations</span> out loud — write the letters as you say them.</div>
+          <div class="hw-book">Example: NURSE — N, U, R, S, E</div>
+        </div>
+      </div>
+      <div class="hw-card">
+        <div class="hw-num">03</div>
+        <div>
+          <div class="hw-text">Practice using the <span>10 slang expressions</span> with a family member or friend.</div>
+          <div class="hw-book">How are you doing? / Doing well! / Can't complain! ...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 </div><!-- /slides-wrapper -->
 
 <script>
+// ===== GLOBAL STATE =====
 let currentSlide = 0;
 let currentPair = 0;
-const totalSlides = 7;
+const totalSlides = 8;
 
 // ===== MYSTERY PERSON DATA =====
 const pairs = [
   {
-    person1: {
-      name: 'Karol G',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_karol_g_silhouette-Kw2qgTHWCQgvHe7QJVzwvs.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/karol_g_vibrant-hgWAfn4AYZ5ak7i9yKvPen.webp',
-      clues: ['Female, 32 years old', 'Singer / Musician', 'Colombia', 'Grammy winner 2023'],
-      options: ['Karol G', 'Shakira', 'Rosalía', 'J Balvin']
-    },
-    person2: {
-      name: 'Cristiano Ronaldo',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_cristiano_silhouette-AQUtx4UgVLEBrVbri4GUK9.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/cristiano_ronaldo_vibrant-mL7Kv5CUM5xj4MgqM5iLos.webp',
-      clues: ['Male, 39 years old', 'Professional Footballer', 'Portugal', 'Most followed on social media'],
-      options: ['Cristiano Ronaldo', 'Neymar', 'Vinicius Jr', 'Rodrygo']
-    }
+    person1: { name: 'Karol G', silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_karol_g_silhouette-Kw2qgTHWCQgvHe7QJVzwvs.webp', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/karol_g_vibrant-hgWAfn4AYZ5ak7i9yKvPen.webp', clues: ['Female, 32 years old', 'Singer / Musician', 'Colombia', 'Grammy winner 2023'], options: ['Karol G', 'Shakira', 'Rosalía', 'J Balvin'] },
+    person2: { name: 'Cristiano Ronaldo', silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_cristiano_silhouette-AQUtx4UgVLEBrVbri4GUK9.webp', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/cristiano_ronaldo_vibrant-mL7Kv5CUM5xj4MgqM5iLos.webp', clues: ['Male, 39 years old', 'Professional Footballer', 'Portugal', 'Most followed on social media'], options: ['Cristiano Ronaldo', 'Neymar', 'Vinicius Jr', 'Rodrygo'] }
   },
   {
-    person1: {
-      name: 'Tom Cruise',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_tom_cruise_silhouette-D9dMiQWWTCuVQozeHAMYMf.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/tom_cruise_vibrant-fmFJoLrYTr7LPkdiT4aLmc.webp',
-      clues: ['Male, 62 years old', 'Actor / Filmmaker', 'United States', 'Mission Impossible star'],
-      options: ['Tom Cruise', 'Brad Pitt', 'Leonardo DiCaprio', 'Will Smith']
-    },
-    person2: {
-      name: 'The Weeknd',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_the_weeknd_silhouette-4qMZJHXcQP2y5CW3JyHNzy.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/the_weeknd_vibrant-Yo4FzhV2LjyWurGrwnc3YY.webp',
-      clues: ['Male, 32 years old', 'Singer / Musician', 'Canada', 'Blinding Lights hit'],
-      options: ['The Weeknd', 'Drake', 'Post Malone', 'Khalid']
-    }
+    person1: { name: 'Tom Cruise', silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_tom_cruise_silhouette-D9dMiQWWTCuVQozeHAMYMf.webp', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/tom_cruise_vibrant-fmFJoLrYTr7LPkdiT4aLmc.webp', clues: ['Male, 62 years old', 'Actor / Filmmaker', 'United States', 'Mission Impossible star'], options: ['Tom Cruise', 'Brad Pitt', 'Leonardo DiCaprio', 'Will Smith'] },
+    person2: { name: 'The Weeknd', silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_the_weeknd_silhouette-4qMZJHXcQP2y5CW3JyHNzy.webp', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/the_weeknd_vibrant-Yo4FzhV2LjyWurGrwnc3YY.webp', clues: ['Male, 32 years old', 'Singer / Musician', 'Canada', 'Blinding Lights hit'], options: ['The Weeknd', 'Drake', 'Post Malone', 'Khalid'] }
   },
   {
-    person1: {
-      name: 'Messi',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_messi_silhouette-Tz8VUKPqQvVKHJTMzqF3Jf.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/messi_vibrant-aMhPgQVjZFKKLhHnCqvJZc.webp',
-      clues: ['Male, 37 years old', 'Professional Footballer', 'Argentina', 'FIFA World Cup 2022'],
-      options: ['Messi', 'Neymar', 'Ronaldinho', 'Pelé']
-    },
-    person2: {
-      name: 'Ariana Grande',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_ariana_grande_silhouette-4YZmYJvQVzCpKqhJZXmZYX.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/ariana_grande_vibrant-Jq3xYZKKqVrUvHzKZKHDCf.webp',
-      clues: ['Female, 31 years old', 'Singer / Actress', 'United States', 'Thank U, Next'],
-      options: ['Ariana Grande', 'Dua Lipa', 'Billie Eilish', 'Olivia Rodrigo']
-    }
+    person1: { name: 'Messi', silhouette: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/mjtCWmqQYgnAPyMj.png', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/messi_vibrant-aMhPgQVjZFKKLhHnCqvJZc.webp', clues: ['Male, 37 years old', 'Professional Footballer', 'Argentina', 'FIFA World Cup 2022'], options: ['Messi', 'Neymar', 'Ronaldinho', 'Pelé'] },
+    person2: { name: 'Ariana Grande', silhouette: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/keIovBjpjTvgkZLU.png', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/ariana_grande_vibrant-Jq3xYZKKqVrUvHzKZKHDCf.webp', clues: ['Female, 31 years old', 'Singer / Actress', 'United States', 'Thank U, Next'], options: ['Ariana Grande', 'Dua Lipa', 'Billie Eilish', 'Olivia Rodrigo'] }
   },
   {
-    person1: {
-      name: 'Shakira',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_karol_g_silhouette-Kw2qgTHWCQgvHe7QJVzwvs.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/karol_g_vibrant-hgWAfn4AYZ5ak7i9yKvPen.webp',
-      clues: ['Female, 47 years old', 'Singer / Songwriter', 'Colombia', 'Hips Don\'t Lie'],
-      options: ['Shakira', 'Karol G', 'Jennifer Lopez', 'Beyoncé']
-    },
-    person2: {
-      name: 'Neymar',
-      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_cristiano_silhouette-AQUtx4UgVLEBrVbri4GUK9.webp',
-      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/cristiano_ronaldo_vibrant-mL7Kv5CUM5xj4MgqM5iLos.webp',
-      clues: ['Male, 32 years old', 'Professional Footballer', 'Brazil', 'Al Hilal player'],
-      options: ['Neymar', 'Vinicius Jr', 'Rodrygo', 'Richarlison']
-    }
+    person1: { name: 'Shakira', silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_karol_g_silhouette-Kw2qgTHWCQgvHe7QJVzwvs.webp', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/karol_g_vibrant-hgWAfn4AYZ5ak7i9yKvPen.webp', clues: ['Female, 47 years old', 'Singer / Songwriter', 'Colombia', "Hips Don't Lie"], options: ['Shakira', 'Karol G', 'Jennifer Lopez', 'Beyoncé'] },
+    person2: { name: 'Neymar', silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_cristiano_silhouette-AQUtx4UgVLEBrVbri4GUK9.webp', photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/cristiano_ronaldo_vibrant-mL7Kv5CUM5xj4MgqM5iLos.webp', clues: ['Male, 32 years old', 'Professional Footballer', 'Brazil', 'Al Hilal player'], options: ['Neymar', 'Vinicius Jr', 'Rodrygo', 'Richarlison'] }
   }
 ];
 
+// ===== OCCUPATIONS DATA =====
+const occupations = [
+  { word: 'Doctor', spelling: 'D-O-C-T-O-R', spanish: 'Médico/a' },
+  { word: 'Nurse', spelling: 'N-U-R-S-E', spanish: 'Enfermero/a' },
+  { word: 'Teacher', spelling: 'T-E-A-C-H-E-R', spanish: 'Maestro/a' },
+  { word: 'Engineer', spelling: 'E-N-G-I-N-E-E-R', spanish: 'Ingeniero/a' },
+  { word: 'Lawyer', spelling: 'L-A-W-Y-E-R', spanish: 'Abogado/a' },
+  { word: 'Pilot', spelling: 'P-I-L-O-T', spanish: 'Piloto' },
+  { word: 'Chef', spelling: 'C-H-E-F', spanish: 'Chef / Cocinero/a' },
+  { word: 'Architect', spelling: 'A-R-C-H-I-T-E-C-T', spanish: 'Arquitecto/a' },
+  { word: 'Dentist', spelling: 'D-E-N-T-I-S-T', spanish: 'Dentista' },
+  { word: 'Firefighter', spelling: 'F-I-R-E-F-I-G-H-T-E-R', spanish: 'Bombero/a' },
+  { word: 'Police Officer', spelling: 'P-O-L-I-C-E  O-F-F-I-C-E-R', spanish: 'Policía' },
+  { word: 'Accountant', spelling: 'A-C-C-O-U-N-T-A-N-T', spanish: 'Contador/a' },
+  { word: 'Journalist', spelling: 'J-O-U-R-N-A-L-I-S-T', spanish: 'Periodista' },
+  { word: 'Photographer', spelling: 'P-H-O-T-O-G-R-A-P-H-E-R', spanish: 'Fotógrafo/a' },
+  { word: 'Vet', spelling: 'V-E-T', spanish: 'Veterinario/a' },
+  { word: 'Mechanic', spelling: 'M-E-C-H-A-N-I-C', spanish: 'Mecánico/a' }
+];
+
+// ===== SLANG DATA =====
+const slangPairs = [
+  { ask: 'How are you doing?', answers: ['Doing well!', "I'm alright!", "Can't complain!"] },
+  { ask: "How's it going?", answers: ['Not bad!', 'Doing well!', "I'm alright!"] },
+  { ask: 'You good?', answers: ["Can't complain!", 'Not bad!', 'Same old, same old.'] },
+  { ask: "What's good?", answers: ['Doing well!', "Can't complain!", "I'm alright!"] },
+  { ask: "What's new?", answers: ['Same old, same old.', 'Not bad!', 'Doing well!'] }
+];
+
 // ===== NAVIGATION =====
-function showSlide(n) {
-  currentSlide = n;
-  updateDisplay();
-}
-
-function nextSlide() {
-  if (currentSlide < totalSlides - 1) {
-    currentSlide++;
-    updateDisplay();
-  }
-}
-
-function prevSlide() {
-  if (currentSlide > 0) {
-    currentSlide--;
-    updateDisplay();
-  }
-}
+function showSlide(n) { currentSlide = n; updateDisplay(); }
+function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateDisplay(); } }
+function prevSlide() { if (currentSlide > 0) { currentSlide--; updateDisplay(); } }
 
 function updateDisplay() {
-  document.querySelectorAll('.slide').forEach((slide, i) => {
-    slide.classList.toggle('active', i === currentSlide);
-  });
-  document.querySelectorAll('.nav-pill').forEach((pill, i) => {
-    pill.classList.toggle('active', i === currentSlide);
-  });
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  document.querySelectorAll('.nav-pill').forEach((p, i) => p.classList.toggle('active', i === currentSlide));
   document.getElementById('prevBtn').disabled = currentSlide === 0;
   document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
   if (currentSlide === 1) renderPair();
 }
 
-// ===== MYSTERY PERSON LOGIC =====
+// ===== WARM-UP: PART SWITCH =====
+function switchPart(n) {
+  document.getElementById('part1').style.display = n === 1 ? 'flex' : 'none';
+  document.getElementById('part2').style.display = n === 2 ? 'block' : 'none';
+}
+
+// ===== MYSTERY PERSON =====
 function renderPair() {
   const pair = pairs[currentPair];
   const container = document.getElementById('pairContainer');
   container.innerHTML = '';
-
   [pair.person1, pair.person2].forEach(person => {
-    const personDiv = document.createElement('div');
-    personDiv.className = 'mystery-person';
-
-    personDiv.innerHTML = `
-      <div class="mystery-silhouette-state" style="display: flex;">
-        <div class="mystery-image-box">
-          <img src="${person.silhouette}" alt="${person.name}">
-        </div>
+    const div = document.createElement('div');
+    div.className = 'mystery-person';
+    div.innerHTML = `
+      <div class="mystery-silhouette-state" style="display:flex;">
+        <div class="mystery-image-box"><img src="${person.silhouette}" alt="${person.name}"></div>
         <div class="mystery-clues">
-          ${person.clues.map((clue, i) => `
-            <div class="mystery-clue">
-              <div class="mystery-clue-label">${['Gender & Age', 'Occupation', 'Country', 'Fun Fact'][i]}</div>
-              <div class="mystery-clue-text">${clue}</div>
-            </div>
-          `).join('')}
+          ${person.clues.map((c, i) => `<div class="mystery-clue"><div class="mystery-clue-label">${['Gender & Age','Occupation','Country','Fun Fact'][i]}</div><div class="mystery-clue-text">${c}</div></div>`).join('')}
         </div>
-        <button class="mystery-btn-show" onclick="showOptions(this)">Show Options</button>
+        <button class="mystery-btn-show" onclick="showOptions(this)">Show Options ▶</button>
       </div>
-
-      <div class="mystery-options-state" style="display: none;">
+      <div class="mystery-options-state" style="display:none;">
         <div class="mystery-options-container">
-          ${person.options.map(opt => `
-            <div class="mystery-opt" onclick="selectOption(this, '${person.name}')">${opt}</div>
-          `).join('')}
+          ${person.options.map(o => `<div class="mystery-opt" onclick="selectOption(this,'${person.name}')">${o}</div>`).join('')}
         </div>
-        <button class="mystery-btn-reveal" onclick="revealAnswer(this)">Reveal Answer</button>
+        <button class="mystery-btn-reveal" onclick="revealAnswer(this)">Reveal Answer ✓</button>
       </div>
-
-      <div class="mystery-final-state" style="display: none;">
-        <div class="mystery-final-person">
-          <div class="mystery-final-image">
-            <img src="${person.photo}" alt="${person.name}">
-          </div>
-          <div class="mystery-final-name">${person.name}</div>
-        </div>
-      </div>
-    `;
-
-    container.appendChild(personDiv);
+      <div class="mystery-final-state" style="display:none;">
+        <div class="mystery-final-image"><img src="${person.photo}" alt="${person.name}"></div>
+        <div class="mystery-final-name">${person.name}</div>
+      </div>`;
+    container.appendChild(div);
   });
-
   document.getElementById('pairCounter').textContent = currentPair + 1;
   document.getElementById('prevPairBtn').disabled = currentPair === 0;
   document.getElementById('nextPairBtn').disabled = currentPair === pairs.length - 1;
@@ -402,28 +790,188 @@ function renderPair() {
 }
 
 function showOptions(btn) {
-  const personDiv = btn.closest('.mystery-person');
-  personDiv.querySelector('.mystery-silhouette-state').style.display = 'none';
-  personDiv.querySelector('.mystery-options-state').style.display = 'flex';
+  const p = btn.closest('.mystery-person');
+  p.querySelector('.mystery-silhouette-state').style.display = 'none';
+  p.querySelector('.mystery-options-state').style.display = 'flex';
 }
-
-function selectOption(optDiv, correctName) {
-  const allOpts = optDiv.parentElement.querySelectorAll('.mystery-opt');
-  allOpts.forEach(opt => opt.classList.remove('correct', 'wrong'));
-  optDiv.classList.add(optDiv.textContent.trim() === correctName ? 'correct' : 'wrong');
+function selectOption(el, correct) {
+  el.parentElement.querySelectorAll('.mystery-opt').forEach(o => o.classList.remove('correct','wrong'));
+  el.classList.add(el.textContent.trim() === correct ? 'correct' : 'wrong');
 }
-
 function revealAnswer(btn) {
-  const personDiv = btn.closest('.mystery-person');
-  personDiv.querySelector('.mystery-options-state').style.display = 'none';
-  personDiv.querySelector('.mystery-final-state').style.display = 'flex';
+  const p = btn.closest('.mystery-person');
+  p.querySelector('.mystery-options-state').style.display = 'none';
+  p.querySelector('.mystery-final-state').style.display = 'flex';
+}
+
+// ===== ALPHABET WHEEL =====
+function initAlphabet() {
+  const grid = document.getElementById('alphaGrid');
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => {
+    const el = document.createElement('div');
+    el.className = 'alpha-letter';
+    el.textContent = l;
+    el.onclick = () => {
+      document.querySelectorAll('.alpha-letter').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('spinResult').textContent = `Letter "${l}" — Can you think of a word or occupation that starts with ${l}?`;
+    };
+    grid.appendChild(el);
+  });
+}
+
+function spinAlphabet() {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  let count = 0;
+  const total = 20 + Math.floor(Math.random() * 10);
+  const interval = setInterval(() => {
+    const l = letters[Math.floor(Math.random() * letters.length)];
+    document.querySelectorAll('.alpha-letter').forEach(x => x.classList.remove('active'));
+    const target = Array.from(document.querySelectorAll('.alpha-letter')).find(x => x.textContent === l);
+    if (target) target.classList.add('active');
+    count++;
+    if (count >= total) {
+      clearInterval(interval);
+      document.getElementById('spinResult').textContent = `🎯 Letter "${l}" — Can you think of a word or occupation that starts with ${l}?`;
+    }
+  }, 80 + count * 5);
+}
+
+// ===== AGENT CARDS =====
+function initAgentCards() {
+  const grid = document.getElementById('agentGrid');
+  occupations.forEach(occ => {
+    const card = document.createElement('div');
+    card.className = 'agent-card';
+    card.innerHTML = `
+      <div class="agent-card-word">${occ.word}</div>
+      <div class="agent-card-spelling">${occ.spelling}</div>
+      <div class="agent-card-hint">Click to reveal spelling</div>`;
+    card.onclick = () => card.classList.toggle('revealed');
+    grid.appendChild(card);
+  });
+}
+
+// ===== SLANGS =====
+function highlightSlang(el, type) {
+  const cls = type === 'ask' ? 'highlighted-ask' : 'highlighted-answer';
+  el.classList.toggle(cls);
+}
+
+const vibeMap = {
+  great: ['Doing well!', "Can't complain!", "I'm alright!"],
+  okay: ['Not bad!', "I'm alright!", "Can't complain!"],
+  soso: ['Same old, same old.', 'Not bad!']
+};
+
+// ===== ALPHABET WITH PRONUNCIATION =====
+const alphaPron = [
+  ['A','(ei)'],['B','(bi)'],['C','(si)'],['D','(di)'],['E','(i)'],['F','(ef)'],
+  ['G','(yi)'],['H','(eich)'],['I','(ai)'],['J','(yei)'],['K','(kei)'],['L','(el)'],
+  ['M','(em)'],['N','(en)'],['O','(ou)'],['P','(pi)'],['Q','(kiu)'],['R','(ar)'],
+  ['S','(es)'],['T','(ti)'],['U','(iu)'],['V','(vi)'],['W','(dabliu)'],['X','(eks)'],
+  ['Y','(uai)'],['Z','(zi)']
+];
+
+function initAlphabetPron() {
+  const grid = document.getElementById('alphabetPronGrid');
+  alphaPron.forEach(([letter, sound]) => {
+    const card = document.createElement('div');
+    card.className = 'alpha-pron-card';
+    card.innerHTML = `<div class="alpha-pron-letter">${letter}</div><div class="alpha-pron-sound">${sound}</div>`;
+    card.onclick = () => {
+      document.querySelectorAll('.alpha-pron-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    };
+    grid.appendChild(card);
+  });
+}
+
+// ===== SECRET AGENT WORD REVEAL =====
+let agentWordIndex = 0;
+let agentRevealed = false;
+const agentWords = occupations.map(o => ({ word: o.word, spelling: o.spelling }));
+
+function revealAgentWord() {
+  const occ = agentWords[agentWordIndex];
+  document.getElementById('agentRevealWord').textContent = occ.word;
+  document.getElementById('agentRevealSpelling').textContent = occ.spelling;
+  agentRevealed = true;
+}
+function nextAgentWord() {
+  agentWordIndex = (agentWordIndex + 1) % agentWords.length;
+  resetAgentWord();
+}
+function resetAgentWord() {
+  document.getElementById('agentRevealWord').textContent = '???';
+  document.getElementById('agentRevealSpelling').textContent = '';
+  agentRevealed = false;
+}
+
+// ===== DREAM IDENTITY SELECTOR =====
+function selectDream(el, type) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.dream-option').forEach(o => o.classList.remove('selected-name','selected-age','selected-city','selected-job'));
+  el.classList.add('selected-' + type);
+}
+
+function showVibeAnswers(btn, vibe) {
+  document.querySelectorAll('.vibe-emoji-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const answers = vibeMap[vibe];
+  document.getElementById('vibeAnswers').innerHTML = answers.map(a => `<span class="vibe-answer-tag">${a}</span>`).join('');
+}
+
+// ===== SPEAKING 1 =====
+function selectPronoun(el, type) {
+  document.querySelectorAll('.pronoun-btn').forEach(b => b.classList.remove('selected-he','selected-she','selected-they'));
+  el.classList.add('selected-' + type);
+}
+function toggleExample(el) {
+  document.querySelectorAll('.example-card').forEach(c => c.classList.remove('active'));
+  el.classList.toggle('active');
+}
+
+// ===== SPEAKING 2 =====
+function activateLine(el) {
+  document.querySelectorAll('.dialogue-line').forEach(l => l.classList.remove('active'));
+  el.classList.toggle('active');
+}
+
+// ===== EXIT TICKET =====
+function initExitTicket() {
+  // Slang match
+  const matchContainer = document.getElementById('slangMatch');
+  slangPairs.forEach(pair => {
+    const item = document.createElement('div');
+    item.className = 'slang-match-item';
+    item.innerHTML = `<div class="slang-ask">"${pair.ask}"</div><div class="slang-response">✓ ${pair.answers.join(' / ')}</div>`;
+    item.onclick = () => item.classList.toggle('matched');
+    matchContainer.appendChild(item);
+  });
+  // Spanish cards
+  const spanishContainer = document.getElementById('spanishCards');
+  const exitOccs = occupations.slice(0, 8);
+  exitOccs.forEach(occ => {
+    const card = document.createElement('div');
+    card.className = 'spanish-card';
+    card.innerHTML = `
+      <div class="spanish-word">${occ.spanish}</div>
+      <div class="english-reveal">
+        <div class="english-word">${occ.word}</div>
+        <div class="english-spelling">${occ.spelling}</div>
+      </div>
+      <div class="click-hint">Click to reveal</div>`;
+    card.onclick = () => card.classList.toggle('revealed');
+    spanishContainer.appendChild(card);
+  });
 }
 
 // ===== INIT NAV PILLS =====
 function initNavPills() {
   const navPills = document.getElementById('navPills');
-  const slideNames = ['Cover', 'Warm-up', 'Vocabulary', 'Vocab Practice', 'Grammar', 'Grammar Practice', 'Exit Ticket'];
-  slideNames.forEach((name, i) => {
+  const names = ['Cover', 'Warm-up', 'Spelling', 'Slangs', 'Speaking 1', 'Speaking 2', 'Exit Ticket', 'Homework'];
+  names.forEach((name, i) => {
     const pill = document.createElement('button');
     pill.className = 'nav-pill' + (i === 0 ? ' active' : '');
     pill.textContent = name;
@@ -432,11 +980,16 @@ function initNavPills() {
   });
 }
 
+// ===== BOOT =====
 document.getElementById('prevBtn').onclick = prevSlide;
 document.getElementById('nextBtn').onclick = nextSlide;
 document.getElementById('prevBtn').disabled = true;
 
 initNavPills();
+initAlphabet();
+initAlphabetPron();
+initExitTicket();
+renderPair();
 </script>
 </body>
 </html>
