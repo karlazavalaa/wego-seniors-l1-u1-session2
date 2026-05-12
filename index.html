@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WE GO · GO Seniors · L1 · U1 · Session 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+body { font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; background: #05046A; color: #fff; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ===== NAV BAR ===== */
+.nav-bar { height: 52px; background: rgba(5,4,106,0.97); padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid rgba(241,196,5,0.4); z-index: 100; flex-shrink: 0; }
+.nav-btn { background: #F1C405; border: none; color: #05046A; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.2s; font-weight: 900; }
+.nav-btn:hover { background: #d4a800; }
+.nav-btn:disabled { background: rgba(255,255,255,0.1); color: white; cursor: not-allowed; }
+.nav-pills { display: flex; gap: 5px; flex: 1; margin: 0 8px; overflow-x: auto; scrollbar-width: none; }
+.nav-pills::-webkit-scrollbar { display: none; }
+.nav-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); padding: 5px 10px; border-radius: 20px; cursor: pointer; font-size: 10px; font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+.nav-pill.active { background: #F1C405; color: #05046A; border-color: #F1C405; }
+.nav-pill:hover { background: rgba(241,196,5,0.3); }
+
+/* ===== SLIDES WRAPPER ===== */
+.slides-wrapper { flex: 1; width: 100%; position: relative; overflow: hidden; }
+.slide { display: none; width: 100%; height: 100%; flex-direction: column; overflow: hidden; position: absolute; top: 0; left: 0; }
+.slide.active { display: flex; }
+
+/* ===== TOP HEADER ===== */
+.top-header { padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; min-height: 50px; }
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-tag { font-size: 10px; font-weight: 700; color: #05046A; padding: 3px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.header-title { font-size: 15px; font-weight: 800; color: white; }
+.slide-counter { background: rgba(241,196,5,0.15); border: 1px solid rgba(241,196,5,0.4); color: #F1C405; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+/* ===== COVER ===== */
+#slide-0 { background: #05046A; }
+.cover-image-container { flex: 1; position: relative; overflow: hidden; min-height: 0; }
+.cover-image-container img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.cover-info-overlay { position: absolute; top: 24px; left: 24px; right: 24px; }
+.cover-label { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 700; color: #05046A; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+.cover-title { font-family: 'Barlow', sans-serif; font-size: 64px; font-weight: 700; color: #05046A; line-height: 1.05; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(255,255,255,0.5); }
+.cover-title span { color: #39D4FA; }
+.cover-meta { font-family: 'Barlow', sans-serif; font-size: 16px; color: #05046A; font-weight: 700; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+.cover-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: rgba(5,4,106,0.97); flex-shrink: 0; }
+.cover-btn { background: #7919EF; border: none; color: #fff !important; padding: 14px 14px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.2s; }
+.cover-btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+.cover-btn-label { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.3; color: #fff !important; }
+.cover-btn:nth-child(1) { background: #EA580C; }
+.cover-btn:nth-child(2) { background: #F1C405; color: #05046A !important; }
+.cover-btn:nth-child(2) .cover-btn-label { color: #05046A !important; }
+.cover-btn:nth-child(3) { background: #7919EF; }
+.cover-btn:nth-child(4) { background: #2445F2; }
+.cover-btn:nth-child(5) { background: #059669; }
+.cover-btn:nth-child(6) { background: #E91E8C; }
+
+/* ===== WARM-UP: MYSTERY PERSON ===== */
+#slide-1 { background: linear-gradient(140deg, #05046A, #07068A); }
+.mystery-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; overflow: hidden; }
+.mystery-pair-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 100%; height: 100%; }
+.mystery-person { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; }
+.mystery-silhouette-state { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; height: 100%; }
+.mystery-image-box { width: 280px; height: 280px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mystery-image-box img { width: 100%; height: 100%; object-fit: contain; background: rgba(0,0,0,0.3); }
+.mystery-clues { width: 100%; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
+.mystery-clue { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: all 0.25s; }
+.mystery-clue:hover { border-color: #F1C405; background: rgba(241,196,5,0.06); }
+.mystery-clue-label { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.mystery-clue-text { font-size: 13px; font-weight: 600; color: white; }
+.mystery-btn-show { background: #F1C405; border: none; color: #05046A; padding: 10px 20px; border-radius: 100px; cursor: pointer; font-weight: 700; transition: all 0.2s; font-size: 12px; align-self: center; }
+.mystery-btn-show:hover { filter: brightness(0.9); }
+.mystery-options-state { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; }
+.mystery-options-container { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 400px; overflow-y: auto; }
+.mystery-opt { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 14px 14px; font-size: 14px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; }
+.mystery-opt:hover { background: rgba(57,212,250,0.15); border-color: #39D4FA; color: #39D4FA; }
+.mystery-opt.correct { background: rgba(74,222,128,0.2); border-color: #4ade80; color: #4ade80; }
+.mystery-opt.wrong { background: rgba(248,113,113,0.2); border-color: #f87171; color: #f87171; }
+.mystery-btn-reveal { background: #F1C405; border: none; color: #05046A; padding: 10px 20px; border-radius: 100px; cursor: pointer; font-weight: 700; transition: all 0.2s; font-size: 12px; align-self: center; }
+.mystery-btn-reveal:hover { filter: brightness(0.9); }
+.mystery-final-state { display: none; flex-direction: row; align-items: center; justify-content: center; gap: 0; width: 100%; height: 100%; }
+.mystery-final-person { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 50%; height: 100%; padding: 20px; }
+.mystery-final-image { width: 100%; max-width: 350px; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+.mystery-final-image img { width: 100%; height: 100%; object-fit: cover; }
+.mystery-final-name { font-size: 24px; font-weight: 900; color: #F1C405; text-align: center; }
+.pair-nav { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 16px 0 0 0; }
+.pair-nav-btn { background: #F1C405; border: none; color: #05046A; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; font-weight: 900; transition: background 0.2s; }
+.pair-nav-btn:hover { background: #d4a800; }
+.pair-nav-btn:disabled { background: rgba(255,255,255,0.2); color: white; cursor: not-allowed; }
+.pair-counter { font-size: 12px; font-weight: 700; color: #F1C405; min-width: 60px; text-align: center; }
+
+/* ===== PLACEHOLDER SLIDES ===== */
+.placeholder-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: 0.4; }
+.placeholder-icon { font-size: 64px; }
+.placeholder-text { font-size: 18px; font-weight: 700; color: white; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV BAR -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn">&#9664;</button>
+  <div class="nav-pills" id="navPills"></div>
+  <button class="nav-btn" id="nextBtn">&#9654;</button>
+</div>
+
+<div class="slides-wrapper">
+
+  <!-- SLIDE 0: COVER -->
+  <div class="slide active" id="slide-0">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #F1C405;">L1 · U1</span>
+        <span class="header-title">Occupations & Verb To Be</span>
+      </div>
+      <span class="slide-counter">1 / 7</span>
+    </div>
+    <div class="cover-image-container">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/go_seniors_l1_u1_s3_cover_bg-hE2fQ6HmmebmHbatSwaBBP.webp" alt="Cover">
+      <div class="cover-info-overlay">
+        <div class="cover-label">Session 2</div>
+        <div class="cover-title">Occupations & <span>Verb To Be</span></div>
+        <div class="cover-meta">Learn occupations and introduce yourself · 45 min</div>
+      </div>
+    </div>
+    <div class="cover-buttons">
+      <button class="cover-btn" onclick="showSlide(1)">
+        <span class="cover-btn-label">Warm-up:<br>Mystery Person</span>
+      </button>
+      <button class="cover-btn" onclick="showSlide(2)">
+        <span class="cover-btn-label">Vocabulary:<br>Occupations</span>
+      </button>
+      <button class="cover-btn" onclick="showSlide(3)">
+        <span class="cover-btn-label">Vocab Practice</span>
+      </button>
+      <button class="cover-btn" onclick="showSlide(4)">
+        <span class="cover-btn-label">Grammar:<br>Verb To Be</span>
+      </button>
+      <button class="cover-btn" onclick="showSlide(5)">
+        <span class="cover-btn-label">Grammar Practice</span>
+      </button>
+      <button class="cover-btn" onclick="showSlide(6)">
+        <span class="cover-btn-label">Exit Ticket</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: WARM-UP - MYSTERY PERSON -->
+  <div class="slide" id="slide-1">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #EA580C;">Warm-up · 5 min</span>
+        <span class="header-title">Mystery Person</span>
+      </div>
+      <span class="slide-counter">Who is it? Guess the celebrity!</span>
+    </div>
+    <div class="mystery-content">
+      <div class="mystery-pair-container" id="pairContainer"></div>
+      <div class="pair-nav">
+        <button class="pair-nav-btn" id="prevPairBtn">&#9664;</button>
+        <div class="pair-counter"><span id="pairCounter">1</span> / 4</div>
+        <button class="pair-nav-btn" id="nextPairBtn">&#9654;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: VOCABULARY (placeholder) -->
+  <div class="slide" id="slide-2">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #F1C405;">Vocabulary · 10 min</span>
+        <span class="header-title">Occupations</span>
+      </div>
+      <span class="slide-counter">Coming soon</span>
+    </div>
+    <div class="placeholder-content">
+      <div class="placeholder-icon">🏗️</div>
+      <div class="placeholder-text">Vocabulary activity — coming soon</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: VOCAB PRACTICE (placeholder) -->
+  <div class="slide" id="slide-3">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #7919EF;">Vocab Practice · 10 min</span>
+        <span class="header-title">Practice</span>
+      </div>
+      <span class="slide-counter">Coming soon</span>
+    </div>
+    <div class="placeholder-content">
+      <div class="placeholder-icon">🏗️</div>
+      <div class="placeholder-text">Vocab practice — coming soon</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: GRAMMAR (placeholder) -->
+  <div class="slide" id="slide-4">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #2445F2;">Grammar · 10 min</span>
+        <span class="header-title">Verb To Be</span>
+      </div>
+      <span class="slide-counter">Coming soon</span>
+    </div>
+    <div class="placeholder-content">
+      <div class="placeholder-icon">🏗️</div>
+      <div class="placeholder-text">Grammar — coming soon</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: GRAMMAR PRACTICE (placeholder) -->
+  <div class="slide" id="slide-5">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #059669;">Grammar Practice · 15 min</span>
+        <span class="header-title">Practice</span>
+      </div>
+      <span class="slide-counter">Coming soon</span>
+    </div>
+    <div class="placeholder-content">
+      <div class="placeholder-icon">🏗️</div>
+      <div class="placeholder-text">Grammar practice — coming soon</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: EXIT TICKET (placeholder) -->
+  <div class="slide" id="slide-6">
+    <div class="top-header">
+      <div class="header-left">
+        <span class="header-tag" style="background: #E91E8C;">Exit Ticket · 5 min</span>
+        <span class="header-title">Exit Ticket</span>
+      </div>
+      <span class="slide-counter">Coming soon</span>
+    </div>
+    <div class="placeholder-content">
+      <div class="placeholder-icon">🏗️</div>
+      <div class="placeholder-text">Exit ticket — coming soon</div>
+    </div>
+  </div>
+
+</div><!-- /slides-wrapper -->
+
+<script>
+let currentSlide = 0;
+let currentPair = 0;
+const totalSlides = 7;
+
+// ===== MYSTERY PERSON DATA =====
+const pairs = [
+  {
+    person1: {
+      name: 'Karol G',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_karol_g_silhouette-Kw2qgTHWCQgvHe7QJVzwvs.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/karol_g_vibrant-hgWAfn4AYZ5ak7i9yKvPen.webp',
+      clues: ['Female, 32 years old', 'Singer / Musician', 'Colombia', 'Grammy winner 2023'],
+      options: ['Karol G', 'Shakira', 'Rosalía', 'J Balvin']
+    },
+    person2: {
+      name: 'Cristiano Ronaldo',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_cristiano_silhouette-AQUtx4UgVLEBrVbri4GUK9.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/cristiano_ronaldo_vibrant-mL7Kv5CUM5xj4MgqM5iLos.webp',
+      clues: ['Male, 39 years old', 'Professional Footballer', 'Portugal', 'Most followed on social media'],
+      options: ['Cristiano Ronaldo', 'Neymar', 'Vinicius Jr', 'Rodrygo']
+    }
+  },
+  {
+    person1: {
+      name: 'Tom Cruise',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_tom_cruise_silhouette-D9dMiQWWTCuVQozeHAMYMf.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/tom_cruise_vibrant-fmFJoLrYTr7LPkdiT4aLmc.webp',
+      clues: ['Male, 62 years old', 'Actor / Filmmaker', 'United States', 'Mission Impossible star'],
+      options: ['Tom Cruise', 'Brad Pitt', 'Leonardo DiCaprio', 'Will Smith']
+    },
+    person2: {
+      name: 'The Weeknd',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_the_weeknd_silhouette-4qMZJHXcQP2y5CW3JyHNzy.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/the_weeknd_vibrant-Yo4FzhV2LjyWurGrwnc3YY.webp',
+      clues: ['Male, 32 years old', 'Singer / Musician', 'Canada', 'Blinding Lights hit'],
+      options: ['The Weeknd', 'Drake', 'Post Malone', 'Khalid']
+    }
+  },
+  {
+    person1: {
+      name: 'Messi',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_messi_silhouette-Tz8VUKPqQvVKHJTMzqF3Jf.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/messi_vibrant-aMhPgQVjZFKKLhHnCqvJZc.webp',
+      clues: ['Male, 37 years old', 'Professional Footballer', 'Argentina', 'FIFA World Cup 2022'],
+      options: ['Messi', 'Neymar', 'Ronaldinho', 'Pelé']
+    },
+    person2: {
+      name: 'Ariana Grande',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_ariana_grande_silhouette-4YZmYJvQVzCpKqhJZXmZYX.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/ariana_grande_vibrant-Jq3xYZKKqVrUvHzKZKHDCf.webp',
+      clues: ['Female, 31 years old', 'Singer / Actress', 'United States', 'Thank U, Next'],
+      options: ['Ariana Grande', 'Dua Lipa', 'Billie Eilish', 'Olivia Rodrigo']
+    }
+  },
+  {
+    person1: {
+      name: 'Shakira',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_karol_g_silhouette-Kw2qgTHWCQgvHe7QJVzwvs.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/karol_g_vibrant-hgWAfn4AYZ5ak7i9yKvPen.webp',
+      clues: ['Female, 47 years old', 'Singer / Songwriter', 'Colombia', 'Hips Don\'t Lie'],
+      options: ['Shakira', 'Karol G', 'Jennifer Lopez', 'Beyoncé']
+    },
+    person2: {
+      name: 'Neymar',
+      silhouette: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/mystery_cristiano_silhouette-AQUtx4UgVLEBrVbri4GUK9.webp',
+      photo: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663032594173/cCLiQmHEYsbKcsvaNAspWZ/cristiano_ronaldo_vibrant-mL7Kv5CUM5xj4MgqM5iLos.webp',
+      clues: ['Male, 32 years old', 'Professional Footballer', 'Brazil', 'Al Hilal player'],
+      options: ['Neymar', 'Vinicius Jr', 'Rodrygo', 'Richarlison']
+    }
+  }
+];
+
+// ===== NAVIGATION =====
+function showSlide(n) {
+  currentSlide = n;
+  updateDisplay();
+}
+
+function nextSlide() {
+  if (currentSlide < totalSlides - 1) {
+    currentSlide++;
+    updateDisplay();
+  }
+}
+
+function prevSlide() {
+  if (currentSlide > 0) {
+    currentSlide--;
+    updateDisplay();
+  }
+}
+
+function updateDisplay() {
+  document.querySelectorAll('.slide').forEach((slide, i) => {
+    slide.classList.toggle('active', i === currentSlide);
+  });
+  document.querySelectorAll('.nav-pill').forEach((pill, i) => {
+    pill.classList.toggle('active', i === currentSlide);
+  });
+  document.getElementById('prevBtn').disabled = currentSlide === 0;
+  document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+  if (currentSlide === 1) renderPair();
+}
+
+// ===== MYSTERY PERSON LOGIC =====
+function renderPair() {
+  const pair = pairs[currentPair];
+  const container = document.getElementById('pairContainer');
+  container.innerHTML = '';
+
+  [pair.person1, pair.person2].forEach(person => {
+    const personDiv = document.createElement('div');
+    personDiv.className = 'mystery-person';
+
+    personDiv.innerHTML = `
+      <div class="mystery-silhouette-state" style="display: flex;">
+        <div class="mystery-image-box">
+          <img src="${person.silhouette}" alt="${person.name}">
+        </div>
+        <div class="mystery-clues">
+          ${person.clues.map((clue, i) => `
+            <div class="mystery-clue">
+              <div class="mystery-clue-label">${['Gender & Age', 'Occupation', 'Country', 'Fun Fact'][i]}</div>
+              <div class="mystery-clue-text">${clue}</div>
+            </div>
+          `).join('')}
+        </div>
+        <button class="mystery-btn-show" onclick="showOptions(this)">Show Options</button>
+      </div>
+
+      <div class="mystery-options-state" style="display: none;">
+        <div class="mystery-options-container">
+          ${person.options.map(opt => `
+            <div class="mystery-opt" onclick="selectOption(this, '${person.name}')">${opt}</div>
+          `).join('')}
+        </div>
+        <button class="mystery-btn-reveal" onclick="revealAnswer(this)">Reveal Answer</button>
+      </div>
+
+      <div class="mystery-final-state" style="display: none;">
+        <div class="mystery-final-person">
+          <div class="mystery-final-image">
+            <img src="${person.photo}" alt="${person.name}">
+          </div>
+          <div class="mystery-final-name">${person.name}</div>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(personDiv);
+  });
+
+  document.getElementById('pairCounter').textContent = currentPair + 1;
+  document.getElementById('prevPairBtn').disabled = currentPair === 0;
+  document.getElementById('nextPairBtn').disabled = currentPair === pairs.length - 1;
+  document.getElementById('prevPairBtn').onclick = () => { if (currentPair > 0) { currentPair--; renderPair(); } };
+  document.getElementById('nextPairBtn').onclick = () => { if (currentPair < pairs.length - 1) { currentPair++; renderPair(); } };
+}
+
+function showOptions(btn) {
+  const personDiv = btn.closest('.mystery-person');
+  personDiv.querySelector('.mystery-silhouette-state').style.display = 'none';
+  personDiv.querySelector('.mystery-options-state').style.display = 'flex';
+}
+
+function selectOption(optDiv, correctName) {
+  const allOpts = optDiv.parentElement.querySelectorAll('.mystery-opt');
+  allOpts.forEach(opt => opt.classList.remove('correct', 'wrong'));
+  optDiv.classList.add(optDiv.textContent.trim() === correctName ? 'correct' : 'wrong');
+}
+
+function revealAnswer(btn) {
+  const personDiv = btn.closest('.mystery-person');
+  personDiv.querySelector('.mystery-options-state').style.display = 'none';
+  personDiv.querySelector('.mystery-final-state').style.display = 'flex';
+}
+
+// ===== INIT NAV PILLS =====
+function initNavPills() {
+  const navPills = document.getElementById('navPills');
+  const slideNames = ['Cover', 'Warm-up', 'Vocabulary', 'Vocab Practice', 'Grammar', 'Grammar Practice', 'Exit Ticket'];
+  slideNames.forEach((name, i) => {
+    const pill = document.createElement('button');
+    pill.className = 'nav-pill' + (i === 0 ? ' active' : '');
+    pill.textContent = name;
+    pill.onclick = () => showSlide(i);
+    navPills.appendChild(pill);
+  });
+}
+
+document.getElementById('prevBtn').onclick = prevSlide;
+document.getElementById('nextBtn').onclick = nextSlide;
+document.getElementById('prevBtn').disabled = true;
+
+initNavPills();
+</script>
+</body>
+</html>
